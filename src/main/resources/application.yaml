@@ -3,9 +3,12 @@ spring:
     name: cars
   datasource:
     url: jdbc:h2:mem:db  # URL para o banco de dados H2 em mem?ria
-    driverClassName: org.h2.Driver
     username: sa
     password: ''
+  sql:
+    init:
+      mode: always  # data.sql so insere quando a tabela esta vazia
+      encoding: UTF-8
   h2:
     console:
       enabled: true
@@ -13,7 +16,7 @@ spring:
   jpa:
     defer-datasource-initialization: true
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update  # nao apaga os dados a cada deploy
     show-sql: true
     properties:
       hibernate:
@@ -21,6 +24,7 @@ spring:
   server:
     port: 8080
 server:
+  port: ${PORT:8080}
   servlet:
     encoding:
       charset: UTF-8
